@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelagios — Démo autonome OceanSystem</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #05121e; }
+    #ocean { width: 100%; height: 100%; display: block; cursor: grab; }
+  </style>
+</head>
+<body>
+  <canvas id="ocean"></canvas>
+  <script type="module">
+    import { OceanSystem } from './src/ocean/OceanSystem.js';
+
+    const canvas = document.getElementById('ocean');
+    const ocean = new OceanSystem(canvas, { waveIntensity: 1.0, cloudOpacity: 0.36 });
+
+    ocean.setIslands(
+      [
+        { x: -1200, y: -450, radius: 520 },
+        { polygon: [{ x: 850, y: -720 }, { x: 1880, y: -410 }, { x: 1920, y: 410 }, { x: 920, y: 620 }, { x: 520, y: 60 }] }
+      ],
+      { worldBounds: { minX: -25000, minY: -25000, maxX: 25000, maxY: 25000 }, maxBeachDist: 650 }
+    );
+
+    const camera = { x: 0, y: 0, zoom: 0.42 };
+    const ships = [
+      { id: 'dd-1', x: 0, y: 0, angle: -0.4, speed: 19, length: 118, width: 13.5, turn: 0.14 }
+    ];
+
+    let dragging = false, lx = 0, ly = 0;
+    canvas.addEventListener('pointerdown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      camera.x -= (e.clientX - lx) / camera.zoom;
+      camera.y -= (e.clientY - ly) / camera.zoom;
+      lx = e.clientX; ly = e.clientY;
+    });
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      camera.zoom = Math.max(0.016, Math.min(7.5, camera.zoom * Math.exp(-e.deltaY * 0.0014)));
+    }, { passive: false });
+    window.addEventListener('resize', () => ocean.resize());
+
+    let prev = performance.now();
+    function tick(now) {
+      const dt = Math.min((now - prev) / 1000, 0.1);
+      prev = now;
+      for (const s of ships) {
+        s.angle += s.turn * dt;
+        s.x += Math.cos(s.angle) * s.speed * dt;
+        s.y += Math.sin(s.angle) * s.speed * dt;
+      }
+      ocean.setShips(ships);
+      ocean.update(dt);
+      ocean.render(camera);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
