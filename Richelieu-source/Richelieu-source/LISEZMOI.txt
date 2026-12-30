@@ -1,0 +1,7 @@
+Code source du jeu Richelieu.
+
+Ce n'est pas le jeu à lancer : pour jouer, garde Richelieu.exe.
+Ici se trouvent le programme, les images et les navires enregistrés dans le projet (src/game/authored/fleet.json).
+
+Les dossiers node_modules et le zip Windows ne sont pas inclus : ils ne sont pas le code.
+Pour ouvrir le projet plus tard, il faut Node.js, puis dans ce dossier : npm install puis npm run dev.
