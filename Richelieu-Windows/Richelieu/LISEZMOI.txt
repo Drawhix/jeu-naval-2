@@ -1,0 +1,13 @@
+PATCH du 30 décembre.
+
+Si tu as déjà le jeu :
+1. Ouvre le dossier où se trouve Richelieu.exe (pas un autre).
+2. Copie dedans : index.html, favicon.svg, et les dossiers assets, fx, ui, ships, sheets, planes, turrets.
+3. Remplace les fichiers quand Windows le demande.
+4. Ne supprime pas fleet.json et ne le remplace pas : tes navires restent.
+5. Relance Richelieu.exe. Laisse la fenêtre noire ouverte.
+
+Si c'est une nouvelle installation :
+1. Copie tout ce dossier (y compris Richelieu.exe).
+2. Double-clique sur Richelieu.exe.
+3. Le jeu s'ouvre dans ton navigateur. Laisse la fenêtre noire ouverte.
